@@ -14,11 +14,13 @@ pub enum PublicIpProvider {
     IpWhoIs,
     /// `api.ipapi.is` network intelligence response.
     IpApiIs,
+    /// `api.vpndetection.io` VPN, Tor and relay detection response.
+    VpnDetection,
 }
 
 impl PublicIpProvider {
     /// All providers in stable UI order.
-    pub const ALL: [Self; 3] = [Self::IpSb, Self::IpWhoIs, Self::IpApiIs];
+    pub const ALL: [Self; 4] = [Self::IpSb, Self::IpWhoIs, Self::IpApiIs, Self::VpnDetection];
 
     /// Short provider label.
     #[must_use]
@@ -27,6 +29,7 @@ impl PublicIpProvider {
             Self::IpSb => "IP.SB",
             Self::IpWhoIs => "ipwho.is",
             Self::IpApiIs => "ipapi.is",
+            Self::VpnDetection => "VPNDetection",
         }
     }
 
@@ -35,6 +38,7 @@ impl PublicIpProvider {
             Self::IpSb => "https://api.ip.sb/geoip",
             Self::IpWhoIs => "https://ipwho.is/",
             Self::IpApiIs => "https://api.ipapi.is/",
+            Self::VpnDetection => "https://api.vpndetection.io/myip",
         }
     }
 }
